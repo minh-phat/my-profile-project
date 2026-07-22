@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Space_Grotesk, Inter } from "next/font/google";
 import "./globals.css";
 import LightningCanvas from "@/components/LightningCanvas";
+import { LanguageProvider } from "@/context/LanguageContext";
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-title",
@@ -40,17 +41,19 @@ export default function RootLayout({
       style={{ backgroundColor: "#03030c" }}
     >
       <body>
-        {/* Background Grid & Vignette Overlay */}
-        <div className="grid-overlay" />
-        <div className="vignette" />
-        
-        {/* Interactive Lightning Canvas Background */}
-        <LightningCanvas />
-        
-        {/* Main Content */}
-        <div style={{ position: "relative", zIndex: 10 }}>
-          {children}
-        </div>
+        <LanguageProvider>
+          {/* Background Grid & Vignette Overlay */}
+          <div className="grid-overlay" />
+          <div className="vignette" />
+
+          {/* Interactive Lightning Canvas Background */}
+          <LightningCanvas />
+
+          {/* Main Content */}
+          <div style={{ position: "relative", zIndex: 10 }}>
+            {children}
+          </div>
+        </LanguageProvider>
       </body>
     </html>
   );

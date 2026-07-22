@@ -2,11 +2,12 @@
 
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
-import { profileData } from "@/config/profile";
+import { useLanguage } from "@/context/LanguageContext";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const { locale, setLocale, t } = useLanguage();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -23,6 +24,10 @@ export default function Navbar() {
 
   const toggleMenu = () => {
     setIsOpen(!isOpen);
+  };
+
+  const handleLanguageToggle = () => {
+    setLocale(locale === "vi" ? "en" : "vi");
   };
 
   return (
@@ -43,13 +48,29 @@ export default function Navbar() {
         </a>
 
         {/* Desktop Menu */}
-        <ul className="nav-links">
-          <li><a href="#hero">Trang chủ</a></li>
-          <li><a href="#about">Giới thiệu</a></li>
-          <li><a href="#skills">Kỹ năng</a></li>
-          <li><a href="#projects">Dự án</a></li>
-          <li><a href="#contact">Liên hệ</a></li>
-        </ul>
+        <div style={{ display: "flex", alignItems: "center", gap: "2.5rem" }}>
+          <ul className="nav-links">
+            <li><a href="#hero">{t("nav", "home")}</a></li>
+            <li><a href="#about">{t("nav", "about")}</a></li>
+            <li><a href="#experience">{t("nav", "experience")}</a></li>
+            <li><a href="#skills">{t("nav", "skills")}</a></li>
+            <li><a href="#projects">{t("nav", "projects")}</a></li>
+            <li><a href="#contact">{t("nav", "contact")}</a></li>
+          </ul>
+
+          {/* Premium Language Switcher */}
+          <button
+            className="electric-lang-toggle"
+            onClick={handleLanguageToggle}
+            aria-label="Toggle language"
+          >
+            <span className={`lang-label ${locale === "vi" ? "active" : ""}`}>VI</span>
+            <span className="lang-switch-track">
+              <span className={`lang-switch-thumb ${locale}`} />
+            </span>
+            <span className={`lang-label ${locale === "en" ? "active" : ""}`}>EN</span>
+          </button>
+        </div>
 
         {/* Mobile Menu Button */}
         <button className="menu-btn" onClick={toggleMenu} aria-label="Toggle menu">
@@ -77,11 +98,30 @@ export default function Navbar() {
             gap: "1.5rem",
             alignItems: "center"
           }}>
-            <li><a href="#hero" onClick={toggleMenu} style={{ color: "var(--text-primary)", textDecoration: "none", fontFamily: "var(--font-title)", fontSize: "1.2rem" }}>Trang chủ</a></li>
-            <li><a href="#about" onClick={toggleMenu} style={{ color: "var(--text-primary)", textDecoration: "none", fontFamily: "var(--font-title)", fontSize: "1.2rem" }}>Giới thiệu</a></li>
-            <li><a href="#skills" onClick={toggleMenu} style={{ color: "var(--text-primary)", textDecoration: "none", fontFamily: "var(--font-title)", fontSize: "1.2rem" }}>Kỹ năng</a></li>
-            <li><a href="#projects" onClick={toggleMenu} style={{ color: "var(--text-primary)", textDecoration: "none", fontFamily: "var(--font-title)", fontSize: "1.2rem" }}>Dự án</a></li>
-            <li><a href="#contact" onClick={toggleMenu} style={{ color: "var(--text-primary)", textDecoration: "none", fontFamily: "var(--font-title)", fontSize: "1.2rem" }}>Liên hệ</a></li>
+            <li><a href="#hero" onClick={toggleMenu} style={{ color: "var(--text-primary)", textDecoration: "none", fontFamily: "var(--font-title)", fontSize: "1.2rem" }}>{t("nav", "home")}</a></li>
+            <li><a href="#about" onClick={toggleMenu} style={{ color: "var(--text-primary)", textDecoration: "none", fontFamily: "var(--font-title)", fontSize: "1.2rem" }}>{t("nav", "about")}</a></li>
+            <li><a href="#experience" onClick={toggleMenu} style={{ color: "var(--text-primary)", textDecoration: "none", fontFamily: "var(--font-title)", fontSize: "1.2rem" }}>{t("nav", "experience")}</a></li>
+            <li><a href="#skills" onClick={toggleMenu} style={{ color: "var(--text-primary)", textDecoration: "none", fontFamily: "var(--font-title)", fontSize: "1.2rem" }}>{t("nav", "skills")}</a></li>
+            <li><a href="#projects" onClick={toggleMenu} style={{ color: "var(--text-primary)", textDecoration: "none", fontFamily: "var(--font-title)", fontSize: "1.2rem" }}>{t("nav", "projects")}</a></li>
+            <li><a href="#contact" onClick={toggleMenu} style={{ color: "var(--text-primary)", textDecoration: "none", fontFamily: "var(--font-title)", fontSize: "1.2rem" }}>{t("nav", "contact")}</a></li>
+
+            {/* Mobile language switch option */}
+            <li style={{ marginTop: "1rem" }}>
+              <button
+                className="electric-lang-toggle"
+                onClick={() => {
+                  handleLanguageToggle();
+                  toggleMenu();
+                }}
+                aria-label="Toggle language"
+              >
+                <span className={`lang-label ${locale === "vi" ? "active" : ""}`}>VI</span>
+                <span className="lang-switch-track">
+                  <span className={`lang-switch-thumb ${locale}`} />
+                </span>
+                <span className={`lang-label ${locale === "en" ? "active" : ""}`}>EN</span>
+              </button>
+            </li>
           </ul>
         </div>
       )}

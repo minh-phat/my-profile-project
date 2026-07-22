@@ -1,9 +1,10 @@
 "use client";
 
 import React, { useState } from "react";
-import { profileData } from "@/config/profile";
+import { useLanguage } from "@/context/LanguageContext";
 
 export default function Contact() {
+  const { profile, t } = useLanguage();
   const [formState, setFormState] = useState({ name: "", email: "", message: "" });
   const [submitted, setSubmitted] = useState(false);
 
@@ -21,34 +22,34 @@ export default function Contact() {
   return (
     <section id="contact" style={{ paddingBottom: "8rem" }}>
       <div className="container">
-        <h2 className="section-title lightning-text">Kết nối với tôi</h2>
+        <h2 className="section-title lightning-text">{t("contact", "title")}</h2>
         
         <div className="contact-grid">
           {/* Contact details and Socials */}
           <div className="glass-card contact-details-card">
-            <h3 className="contact-card-title">⚡ Thông tin liên lạc</h3>
+            <h3 className="contact-card-title">{t("contact", "infoTitle")}</h3>
             <p className="contact-intro">
-              Bạn có ý tưởng dự án hoặc muốn hợp tác? Hãy gửi tin nhắn cho tôi hoặc kết nối qua các kênh mạng xã hội bên dưới. Tôi sẽ phản hồi sớm nhất có thể!
+              {t("contact", "intro")}
             </p>
             
             <div className="contact-info-list">
-              <a href={`mailto:${profileData.email}`} className="contact-info-item">
+              <a href={`mailto:${profile.email}`} className="contact-info-item">
                 <span className="contact-icon">✉</span>
-                <span className="contact-text">{profileData.email}</span>
+                <span className="contact-text">{profile.email}</span>
               </a>
-              <a href={`tel:${profileData.phone}`} className="contact-info-item">
+              <a href={`tel:${profile.phone}`} className="contact-info-item">
                 <span className="contact-icon">📞</span>
-                <span className="contact-text">{profileData.phone}</span>
+                <span className="contact-text">{profile.phone}</span>
               </a>
               <div className="contact-info-item">
                 <span className="contact-icon">📍</span>
-                <span className="contact-text">{profileData.location}</span>
+                <span className="contact-text">{profile.location}</span>
               </div>
             </div>
 
             <div className="social-links-container">
               <a 
-                href={profileData.github} 
+                href={profile.github} 
                 target="_blank" 
                 rel="noopener noreferrer" 
                 className="social-link-btn"
@@ -59,7 +60,7 @@ export default function Contact() {
                 </svg>
               </a>
               <a 
-                href={profileData.linkedin} 
+                href={profile.linkedin} 
                 target="_blank" 
                 rel="noopener noreferrer" 
                 className="social-link-btn"
@@ -74,18 +75,18 @@ export default function Contact() {
 
           {/* Contact Form */}
           <div className="glass-card contact-form-card">
-            <h3 className="contact-card-title">✉ Gửi lời nhắn</h3>
+            <h3 className="contact-card-title">{t("contact", "messageTitle")}</h3>
             
             {submitted ? (
               <div className="form-success-message">
                 <span className="success-icon">⚡</span>
-                <h4>Tin nhắn đã được gửi!</h4>
-                <p>Cảm ơn bạn. Tôi sẽ liên hệ lại sớm nhất có thể.</p>
+                <h4>{t("contact", "successTitle")}</h4>
+                <p>{t("contact", "successDesc")}</p>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="contact-form">
                 <div className="form-group">
-                  <label htmlFor="name" className="form-label">Họ và tên</label>
+                  <label htmlFor="name" className="form-label">{t("contact", "fullName")}</label>
                   <input 
                     type="text" 
                     id="name" 
@@ -93,12 +94,12 @@ export default function Contact() {
                     value={formState.name}
                     onChange={(e) => setFormState({ ...formState, name: e.target.value })}
                     className="form-input" 
-                    placeholder="Nguyễn Văn A"
+                    placeholder={t("contact", "placeholderName")}
                   />
                 </div>
                 
                 <div className="form-group">
-                  <label htmlFor="email" className="form-label">Email liên hệ</label>
+                  <label htmlFor="email" className="form-label">{t("contact", "contactEmail")}</label>
                   <input 
                     type="email" 
                     id="email" 
@@ -106,12 +107,12 @@ export default function Contact() {
                     value={formState.email}
                     onChange={(e) => setFormState({ ...formState, email: e.target.value })}
                     className="form-input" 
-                    placeholder="nguyenvana@example.com"
+                    placeholder={t("contact", "placeholderEmail")}
                   />
                 </div>
                 
                 <div className="form-group">
-                  <label htmlFor="message" className="form-label">Nội dung tin nhắn</label>
+                  <label htmlFor="message" className="form-label">{t("contact", "messageContent")}</label>
                   <textarea 
                     id="message" 
                     rows={4} 
@@ -119,12 +120,12 @@ export default function Contact() {
                     value={formState.message}
                     onChange={(e) => setFormState({ ...formState, message: e.target.value })}
                     className="form-input" 
-                    placeholder="Tôi muốn thảo luận với bạn về..."
+                    placeholder={t("contact", "placeholderMsg")}
                   />
                 </div>
                 
                 <button type="submit" className="btn-electric w-full">
-                  Kích hoạt gửi tin nhắn ⚡
+                  {t("contact", "sendButton")}
                 </button>
               </form>
             )}
