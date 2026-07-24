@@ -40,13 +40,7 @@ export default function Home() {
         <Contact />
       </main>
 
-      {/* Footer copyright */}
-      <footer className="footer">
-        <p>
-          © {new Date().getFullYear()} {profile.name}. {t("footer", "text")}{" "}
-          <span>Next.js</span> & <span>HTML Canvas ⚡</span>.
-        </p>
-      </footer>
+
     </>
   );
 }

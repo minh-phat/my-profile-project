@@ -17,32 +17,24 @@ export default function Skills() {
   };
 
   return (
-    <section id="skills">
-      <div className="container">
-        <h2 className="section-title lightning-text-purple">{t("skills", "title")}</h2>
+    <section id="skills" className="py-10 sm:py-16 relative">
+      <div className="max-w-[1200px] mx-auto px-6 relative z-10">
+        <h2 className="text-3xl sm:text-4xl font-bold font-[var(--font-title)] mb-16 text-center relative inline-block left-1/2 -translate-x-1/2 lightning-text-purple after:content-[''] after:absolute after:-bottom-3 after:left-0 after:w-full after:h-[2px] after:bg-[linear-gradient(90deg,transparent,var(--color-electric),var(--color-purple-accent),transparent)] after:shadow-[0_0_8px_var(--color-electric)]">
+          {t("skills", "title")}
+        </h2>
 
-        <div className="skills-grid">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
           {Object.entries(categories).map(([key, label]) => (
-            <div key={key} className="glass-card skill-category-card">
-              <h3 className="skill-cat-title">{label}</h3>
-              <div className="skills-list">
+            <div key={key} className="glass-card h-full">
+              <h3 className="text-xl font-bold font-[var(--font-title)] mb-7 flex items-center gap-2 border-b border-white/10 pb-2.5 text-white">
+                {label}
+              </h3>
+              <div className="flex flex-col gap-5">
                 {getSkillsByCategory(key).map((skill, idx) => (
-                  <div key={idx} className="skill-item">
-                    <div className="skill-info">
-                      <span className="skill-name">{skill.name}</span>
-                      {/* <span className="skill-percentage">{skill.level}%</span> */}
+                  <div key={idx} className="flex flex-col gap-2">
+                    <div className="flex justify-between font-medium text-sm">
+                      <span className="text-primary">{skill.name}</span>
                     </div>
-                    {/* <div className="skill-bar-bg">
-                      <div
-                        className="skill-bar-fill"
-                        style={{
-                          width: `${skill.level}%`,
-                          background: key === "frontend"
-                            ? "linear-gradient(90deg, var(--accent-purple), var(--accent-electric))"
-                            : "linear-gradient(90deg, var(--accent-electric), var(--accent-purple))"
-                        }}
-                      />
-                    </div> */}
                   </div>
                 ))}
               </div>

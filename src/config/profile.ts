@@ -376,9 +376,13 @@ export const uiTranslations = {
       welcome: "XIN CHÀO, TÔI LÀ",
       viewProjects: "Xem Dự Án",
       contactNow: "Liên Hệ Ngay",
+      readMore: "Đọc thêm",
+      showLess: "Thu gọn",
+    },
+    education: {
+      translation: "Học vấn"
     },
     about: {
-      title: "Giới thiệu bản thân",
       bioSummary: "Tóm tắt lý lịch",
       bioText1: "Tôi là một sinh viên chuyên ngành Khoa học Máy tính với niềm đam mê sâu sắc dành cho lập trình web và phát triển sản phẩm. Tôi tập trung phát triển các ứng dụng bằng JavaScript/TypeScript với các framework như React và Next.js.",
       bioText2: "Bên cạnh kỹ năng chuyên môn, tôi luôn ưu tiên học hỏi nhanh các công nghệ mới, rèn luyện tư duy logic tốt và xây dựng tinh thần trách nhiệm cao trong từng dòng code của mình.",
@@ -410,7 +414,7 @@ export const uiTranslations = {
       translation: "Công ty"
     },
     projects: {
-      title: "Kinh nghiệm dự án",
+      title: "Dự án",
       sourceCode: "Mã nguồn",
       liveDemo: "Live Demo",
     },
@@ -422,7 +426,7 @@ export const uiTranslations = {
       fullName: "Họ và tên",
       contactEmail: "Email liên hệ",
       messageContent: "Nội dung tin nhắn",
-      sendButton: "Kích hoạt gửi tin nhắn ⚡",
+      sendButton: "gửi tin nhắn",
       successTitle: "Tin nhắn đã được gửi!",
       successDesc: "Cảm ơn bạn. Tôi sẽ liên hệ lại sớm nhất có thể.",
       placeholderName: "Nguyễn Văn A",
@@ -446,6 +450,8 @@ export const uiTranslations = {
       welcome: "HELLO, I AM",
       viewProjects: "View Projects",
       contactNow: "Contact Me",
+      readMore: "Read more",
+      showLess: "Show less",
     },
     about: {
       title: "About Me",
@@ -480,7 +486,7 @@ export const uiTranslations = {
       translation: "Company"
     },
     projects: {
-      title: "Project Experience",
+      title: "Projects",
       sourceCode: "Source Code",
       liveDemo: "Live Demo",
     },
@@ -492,7 +498,7 @@ export const uiTranslations = {
       fullName: "Full Name",
       contactEmail: "Contact Email",
       messageContent: "Message Content",
-      sendButton: "Activate Send Message",
+      sendButton: "Send Message",
       successTitle: "Message Sent!",
       successDesc: "Thank you. I will get back to you as soon as possible.",
       placeholderName: "John Doe",

@@ -327,16 +327,7 @@ export default function LightningCanvas() {
   return (
     <canvas
       ref={canvasRef}
-      style={{
-        position: "fixed",
-        top: 0,
-        left: 0,
-        width: "100vw",
-        height: "100vh",
-        pointerEvents: "none",
-        zIndex: 0,
-        background: "transparent",
-      }}
+      className="fixed top-0 left-0 w-screen h-screen pointer-events-none z-0 bg-transparent"
     />
   );
 }

@@ -13,6 +13,7 @@ import { useParams } from "next/navigation";
 import { ROLE } from "@/config/profile";
 import { isRole } from "@/util/role";
 import { Role } from "@/config/profile";
+import Footer from "@/components/Footer";
 
 export default function Home() {
     const { profile, t } = useLanguage();
@@ -51,13 +52,7 @@ export default function Home() {
                 <Contact />
             </main>
 
-            {/* Footer copyright */}
-            <footer className="footer">
-                <p>
-                    © {new Date().getFullYear()} {profile.name}. {t("footer", "text")}{" "}
-                    <span>Next.js</span> & <span>HTML Canvas ⚡</span>.
-                </p>
-            </footer>
+            <Footer />
         </>
     );
 }

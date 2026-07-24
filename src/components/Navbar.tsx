@@ -31,12 +31,14 @@ export default function Navbar() {
   };
 
   return (
-    <nav className="navbar" style={{
-      boxShadow: scrolled ? "0 4px 20px rgba(0, 0, 0, 0.4), 0 0 10px rgba(0, 240, 255, 0.1)" : "none",
-      borderBottomColor: scrolled ? "rgba(0, 240, 255, 0.15)" : "rgba(0, 240, 255, 0.05)"
-    }}>
-      <div className="nav-container">
-        <a href="#hero" className="nav-logo">
+    <nav
+      className={`fixed top-0 left-0 w-full bg-dark-bg/80 backdrop-blur-md border-b z-[100] transition-all duration-300 ${scrolled
+        ? "shadow-[0_4px_20px_rgba(0,0,0,0.4),0_0_10px_rgba(0,240,255,0.1)] border-electric/20"
+        : "border-electric/10"
+        }`}
+    >
+      <div className="max-w-[1200px] mx-auto px-6 h-20 flex justify-between items-center">
+        <a href="#hero" className="text-xl font-[var(--font-title)] text-white no-underline flex items-center gap-2 font-bold">
           <Image
             src="/logo.png"
             alt="Minh Phát"
@@ -48,78 +50,85 @@ export default function Navbar() {
         </a>
 
         {/* Desktop Menu */}
-        <div style={{ display: "flex", alignItems: "center", gap: "2.5rem" }}>
-          <ul className="nav-links">
-            <li><a href="#hero">{t("nav", "home")}</a></li>
-            <li><a href="#about">{t("nav", "about")}</a></li>
-            <li><a href="#experience">{t("nav", "experience")}</a></li>
-            <li><a href="#skills">{t("nav", "skills")}</a></li>
-            <li><a href="#projects">{t("nav", "projects")}</a></li>
-            <li><a href="#contact">{t("nav", "contact")}</a></li>
+        <div className="hidden md:flex items-center gap-10">
+          <ul className="flex gap-8 list-none">
+            {["home", "about", "experience", "skills", "projects", "contact"].map((navItem) => (
+              <li key={navItem}>
+                <a
+                  href={`#${navItem}`}
+                  className="text-secondary no-underline font-[var(--font-title)] font-medium text-sm transition-all duration-300 relative py-2 hover:text-electric hover:[text-shadow:0_0_5px_var(--color-electric)] after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-electric after:shadow-[0_0_5px_var(--color-electric)] after:transition-all after:duration-300 hover:after:w-full"
+                >
+                  {t("nav", navItem)}
+                </a>
+              </li>
+            ))}
           </ul>
 
           {/* Premium Language Switcher */}
           <button
-            className="electric-lang-toggle"
+            className="flex items-center gap-2.5 bg-dark-bg/60 border border-electric/15 px-3 py-1.5 rounded-full cursor-pointer transition-all duration-300 backdrop-blur-sm outline-none hover:border-electric/40 hover:shadow-[0_0_10px_rgba(0,240,255,0.25)] hover:bg-[#0c0c20]/80"
             onClick={handleLanguageToggle}
             aria-label="Toggle language"
           >
-            <span className={`lang-label ${locale === "vi" ? "active" : ""}`}>VI</span>
-            <span className="lang-switch-track">
-              <span className={`lang-switch-thumb ${locale}`} />
+            <span className={`font-[var(--font-title)] text-xs font-bold transition-all duration-300 ${locale === "vi" ? "text-electric [text-shadow:0_0_8px_var(--color-electric)]" : "text-dim"}`}>
+              VI
             </span>
-            <span className={`lang-label ${locale === "en" ? "active" : ""}`}>EN</span>
+            <span className="w-8 h-4 bg-white/10 rounded-full relative border border-white/10 transition-all duration-300">
+              <span
+                className={`absolute top-0.5 left-0.5 w-2.5 h-2.5 rounded-full transition-all duration-300 ${locale === "en" ? "translate-x-[16px] bg-electric shadow-[0_0_5px_var(--color-electric)]" : "bg-purple-accent shadow-[0_0_5px_var(--color-purple-accent)]"
+                  }`}
+              />
+            </span>
+            <span className={`font-[var(--font-title)] text-xs font-bold transition-all duration-300 ${locale === "en" ? "text-electric [text-shadow:0_0_8px_var(--color-electric)]" : "text-dim"}`}>
+              EN
+            </span>
           </button>
         </div>
 
         {/* Mobile Menu Button */}
-        <button className="menu-btn" onClick={toggleMenu} aria-label="Toggle menu">
+        <button className="md:hidden bg-transparent border-none text-primary text-2xl cursor-pointer" onClick={toggleMenu} aria-label="Toggle menu">
           {isOpen ? "✕" : "☰"}
         </button>
       </div>
 
       {/* Mobile Menu Dropdown */}
       {isOpen && (
-        <div style={{
-          background: "rgba(2, 2, 8, 0.95)",
-          backdropFilter: "blur(20px)",
-          borderBottom: "1px solid var(--border-glass-hover)",
-          position: "absolute",
-          top: "80px",
-          left: 0,
-          width: "100%",
-          padding: "2rem",
-          zIndex: 99
-        }}>
-          <ul style={{
-            listStyle: "none",
-            display: "flex",
-            flexDirection: "column",
-            gap: "1.5rem",
-            alignItems: "center"
-          }}>
-            <li><a href="#hero" onClick={toggleMenu} style={{ color: "var(--text-primary)", textDecoration: "none", fontFamily: "var(--font-title)", fontSize: "1.2rem" }}>{t("nav", "home")}</a></li>
-            <li><a href="#about" onClick={toggleMenu} style={{ color: "var(--text-primary)", textDecoration: "none", fontFamily: "var(--font-title)", fontSize: "1.2rem" }}>{t("nav", "about")}</a></li>
-            <li><a href="#experience" onClick={toggleMenu} style={{ color: "var(--text-primary)", textDecoration: "none", fontFamily: "var(--font-title)", fontSize: "1.2rem" }}>{t("nav", "experience")}</a></li>
-            <li><a href="#skills" onClick={toggleMenu} style={{ color: "var(--text-primary)", textDecoration: "none", fontFamily: "var(--font-title)", fontSize: "1.2rem" }}>{t("nav", "skills")}</a></li>
-            <li><a href="#projects" onClick={toggleMenu} style={{ color: "var(--text-primary)", textDecoration: "none", fontFamily: "var(--font-title)", fontSize: "1.2rem" }}>{t("nav", "projects")}</a></li>
-            <li><a href="#contact" onClick={toggleMenu} style={{ color: "var(--text-primary)", textDecoration: "none", fontFamily: "var(--font-title)", fontSize: "1.2rem" }}>{t("nav", "contact")}</a></li>
+        <div className="absolute top-20 left-0 w-full p-8 z-[99] bg-dark-bg/95 backdrop-blur-xl border-b border-electric/30 md:hidden">
+          <ul className="list-none flex flex-col gap-6 items-center">
+            {["home", "about", "experience", "skills", "projects", "contact"].map((navItem) => (
+              <li key={navItem}>
+                <a
+                  href={`#${navItem}`}
+                  onClick={toggleMenu}
+                  className="text-primary no-underline font-[var(--font-title)] text-lg hover:text-electric transition-colors"
+                >
+                  {t("nav", navItem)}
+                </a>
+              </li>
+            ))}
 
             {/* Mobile language switch option */}
-            <li style={{ marginTop: "1rem" }}>
+            <li className="mt-4">
               <button
-                className="electric-lang-toggle"
+                className="flex items-center gap-2.5 bg-dark-bg/60 border border-electric/15 px-3 py-1.5 rounded-full cursor-pointer transition-all duration-300 backdrop-blur-sm outline-none hover:border-electric/40 hover:shadow-[0_0_10px_rgba(0,240,255,0.25)] hover:bg-[#0c0c20]/80"
                 onClick={() => {
                   handleLanguageToggle();
                   toggleMenu();
                 }}
                 aria-label="Toggle language"
               >
-                <span className={`lang-label ${locale === "vi" ? "active" : ""}`}>VI</span>
-                <span className="lang-switch-track">
-                  <span className={`lang-switch-thumb ${locale}`} />
+                <span className={`font-[var(--font-title)] text-xs font-bold transition-all duration-300 ${locale === "vi" ? "text-electric [text-shadow:0_0_8px_var(--color-electric)]" : "text-dim"}`}>
+                  VI
                 </span>
-                <span className={`lang-label ${locale === "en" ? "active" : ""}`}>EN</span>
+                <span className="w-8 h-4 bg-white/10 rounded-full relative border border-white/10 transition-all duration-300">
+                  <span
+                    className={`absolute top-0.5 left-0.5 w-2.5 h-2.5 rounded-full transition-all duration-300 ${locale === "en" ? "translate-x-[16px] bg-electric shadow-[0_0_5px_var(--color-electric)]" : "bg-purple-accent shadow-[0_0_5px_var(--color-purple-accent)]"
+                      }`}
+                  />
+                </span>
+                <span className={`font-[var(--font-title)] text-xs font-bold transition-all duration-300 ${locale === "en" ? "text-electric [text-shadow:0_0_8px_var(--color-electric)]" : "text-dim"}`}>
+                  EN
+                </span>
               </button>
             </li>
           </ul>

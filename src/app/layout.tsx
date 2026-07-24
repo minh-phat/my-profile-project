@@ -37,20 +37,19 @@ export default function RootLayout({
   return (
     <html
       lang="vi"
-      className={`${spaceGrotesk.variable} ${inter.variable}`}
-      style={{ backgroundColor: "#03030c" }}
+      className={`${spaceGrotesk.variable} ${inter.variable} bg-[#03030c]`}
     >
-      <body>
+      <body className="bg-[#020208] text-[#f8f9fa] overflow-x-hidden leading-relaxed font-[var(--font-body)]">
         <LanguageProvider>
           {/* Background Grid & Vignette Overlay */}
-          <div className="grid-overlay" />
-          <div className="vignette" />
+          <div className="fixed inset-0 w-full h-full pointer-events-none z-1 bg-[linear-gradient(rgba(0,240,255,0.015)_1px,transparent_1px),linear-gradient(90deg,rgba(0,240,255,0.015)_1px,transparent_1px)] bg-[size:50px_50px]" />
+          <div className="fixed inset-0 w-full h-full pointer-events-none z-2 bg-[radial-gradient(circle,transparent_40%,rgba(0,0,0,0.8)_100%)]" />
 
           {/* Interactive Lightning Canvas Background */}
           <LightningCanvas />
 
           {/* Main Content */}
-          <div style={{ position: "relative", zIndex: 10 }}>
+          <div className="relative z-10">
             {children}
           </div>
         </LanguageProvider>
